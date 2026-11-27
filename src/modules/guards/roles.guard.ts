@@ -21,6 +21,8 @@ export class RolesGuard implements CanActivate {
         private readonly sessionService: SessionsService,
     ) {}
 
+    // Enforce role-based access control by checking the authenticated user's role.
+    // Users without the required permissions are denied access.
     async canActivate(context: ExecutionContext): Promise<boolean> {
         const roles = this.reflector.get<Role[]>('roles', context.getHandler());
         const request = context.switchToHttp().getRequest();
@@ -40,6 +42,7 @@ export class RolesGuard implements CanActivate {
             request.userId = payload.id;
             request.userRole = userRole;
             request.sid = payload.sid
+            // Compare the user's assigned role with the roles required by the endpoint.
             if (roles.length > 0 && !roles.includes(userRole as Role)) {
                 throw new HttpException(
                     `you are ${userRole} . You do not have permission to do this activity`,

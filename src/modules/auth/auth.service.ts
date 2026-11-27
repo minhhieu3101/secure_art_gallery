@@ -41,9 +41,12 @@ export class AuthService {
                 },
             );
 
+            // Compare the user's assigned role with the roles required by the endpoint.
             const session = await this.sessionService.createSession(refreshToken, user);
 
             // Include role in the access token.
+            // Generate an access token containing the user's authentication information.
+            // The token is used to identify authenticated users when accessing protected endpoints.
             const accessToken = await this.JwtService.signToken(
                 {
                     id: userId,
@@ -66,6 +69,8 @@ export class AuthService {
         }
     }
 
+    // Validate the refresh token before issuing a new access token.
+    // Invalid or expired tokens must be rejected.
     async refreshAccessToken(sid: string, refreshToken_input: string): Promise<any> {
         try {
             const session = await this.sessionService.getSessionById(sid);
@@ -99,6 +104,8 @@ export class AuthService {
         }
     }
 
+    // Invalidate the user's session during logout.
+    // This prevents the previous session from being reused.
     async logout(sid: string) {
         if (!sid) {
             return { message: 'Logged out successfully' };

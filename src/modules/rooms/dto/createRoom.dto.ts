@@ -2,6 +2,8 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsEnum, IsInt, IsNotEmpty, IsNumber, Length, Max, Min } from 'class-validator';
 import { RoomStatus } from '../../../commons/enum/room.status';
 
+// Validate incoming user data to prevent malformed or unexpected input.
+// Invalid values are rejected before reaching the business logic.
 export class CreateRoomDto {
     @ApiProperty({ example: 106 })
     @IsNotEmpty()

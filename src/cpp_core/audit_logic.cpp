@@ -2,6 +2,8 @@
 #include <pqxx/pqxx>
 #include <stdexcept>
 
+// Record important user activities for security monitoring and accountability.
+// Audit logs help administrators investigate suspicious activities.
 bool appendLog(
     const std::string& connectionString,
     const std::string& userId,

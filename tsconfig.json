@@ -20,5 +20,5 @@
         "strict": true,
         "strictPropertyInitialization": false
     },
-    "exclude": ["node_modules", "dist", "src/cpp_core/build"]
+    "exclude": ["node_modules", "dist", "frontend", "src/cpp_core/build"]
 }

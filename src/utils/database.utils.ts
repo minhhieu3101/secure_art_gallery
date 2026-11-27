@@ -3,6 +3,8 @@ import { BaseEntity, DeepPartial, SelectQueryBuilder } from 'typeorm';
 import { Repository } from 'typeorm';
 // import { paginate, Pagination, IPaginationOptions } from 'nestjs-typeorm-paginate';
 
+// Use parameterized database queries to prevent SQL injection.
+// User input is treated as data rather than executable SQL code.
 export class RepositoryUtils<T extends BaseEntity> {
     protected readonly repository: Repository<T>;
     constructor(protected _repository: Repository<T>) {

@@ -30,9 +30,13 @@ export class UserService {
     }
 
     async findUserForLogin(email: string, password: string) {
+        // Authenticate the user by verifying the provided credentials.
+        // Invalid credentials are rejected to prevent unauthorized access.
         const user = await this.userRepository.getByCondition({
             where: [{ email: email, status: Not(UserStatus.deleted)}],
         });
+        // Verify the submitted password against the stored password hash.
+        // Passwords are never compared or stored as plaintext.
         if (!user || !(await comparePassword(password, user.password))) {
             throw new HttpException(
                 ERROR.USERNAME_OR_PASSWORD_INCORRECT.message,
