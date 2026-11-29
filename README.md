@@ -1,3 +1,4 @@
+
 # Secure Art Gallery
 
 A secure web-based application for managing visitors, employees, gallery access, and room occupancy. The system records gallery and room activities, manages user permissions, and maintains audit logs to support accountability and security monitoring.
@@ -34,6 +35,7 @@ The project follows the Build It, Break It, Fix It (BIBIFI) approach:
 | Containerization | Docker, Docker Compose |
 | API Documentation | Swagger / OpenAPI |
 | API Testing | Postman |
+| Unit Testing | Jest |
 | Web Server / Reverse Proxy | Nginx |
 
 ## 4. System Architecture
@@ -46,21 +48,21 @@ The application uses a client-server architecture.
              User / Browser
                    |
                    v
-            React Frontend
+             React Frontend
                    |
                    v
-              Nginx Server
+               Nginx Server
                    |
-              /api/ requests
+               /api/ requests
                    |
                    v
-             NestJS Backend
-               /         \
-              v           v
-        PostgreSQL     C++ Audit
-         Database      Component
+              NestJS Backend
+                /         \
+               v           v
+         PostgreSQL     C++ Audit
+          Database      Component
                            |
-                     Audit Records
+                      Audit Records
 ```
 
 ### Main Components
@@ -354,49 +356,62 @@ The required authentication method should be checked for each endpoint.
 
 ## 10. Testing
 
-Postman is used to test the application's REST API and security behavior.
+The project uses automated unit tests and manual API/security testing to evaluate application functionality and security behavior.
 
-Swagger UI is also available for exploring and executing API requests.
+### Automated Unit Testing
 
-### Testing Environment
+Jest is used to run backend unit tests.
 
-- Application running through Docker Compose.
-- Backend API accessed through `http://localhost:8080/api`.
-- PostgreSQL running in the Docker network.
-- Postman used to send requests and inspect responses.
-- Swagger UI used to explore and test documented API endpoints.
+Run the tests from the backend project directory:
 
-### Security Testing Areas
+```bash
+npm install
+npm test -- --runInBand
+```
+
+To generate a test coverage report:
+
+```bash
+npm test -- --coverage --runInBand
+```
+
+**Latest reported test result:**
+
+- Test suites passed: 8/8
+- Tests passed: 86/86
+- Failed tests: 0
+
+Unit tests cover key backend functionality, including authentication, authorization, user management, sessions, rooms, and gallery events. Dependencies are mocked where appropriate, so unit tests do not replace full integration or end-to-end testing.
+
+### API and Security Testing
+
+Postman and Swagger UI are used to explore and test REST API endpoints. Security testing focuses on the following areas:
 
 | Test Area | Testing Objective |
 |---|---|
-| Authentication | Verify valid and invalid login attempts. |
-| Input Validation | Verify that invalid or missing input is rejected. |
-| SQL Injection | Check whether malicious input can affect database queries. |
-| Authorization | Verify that users cannot access administrator-only resources. |
-| Token Security | Test missing, invalid, and expired authentication tokens. |
-| Room Validation | Verify that invalid room data is rejected. |
-| Business Logic | Verify that gallery and room events follow the required sequence. |
-| Audit Logging | Verify that important activities are recorded and protected. |
+| Authentication | Check valid and invalid login attempts. |
+| Authorization | Verify that users can access only resources permitted by their roles. |
+| Input Validation | Check that missing, invalid, or unexpected input is rejected. |
+| Token and Session Security | Check handling of missing, invalid, and expired credentials. |
+| SQL Injection | Check whether malicious input can affect database operations. |
+| Business Logic | Verify gallery and room event workflows. |
+| Audit Logging | Check that important activities are recorded and access is restricted. |
 
-### Running Tests with Postman
+### Running API Tests with Postman
 
 1. Start the application using Docker Compose.
-2. Open Postman.
-3. Import the project's Postman collection.
-4. Configure the `baseURL` environment variable as:
+2. Open Postman and import the project's Postman collection.
+3. Set the `baseURL` environment variable to:
 
    ```text
    http://localhost:8080/api
    ```
 
-5. Run the login request to obtain authentication credentials.
-6. Save the access token in the Postman environment when the login response provides it.
-7. Execute the test requests.
-8. Record the HTTP status code and actual response.
-9. Save screenshots as testing evidence.
+4. Log in to obtain the required authentication credentials.
+5. Execute the relevant API requests and review the HTTP status codes and responses.
+6. Record the results and save screenshots as testing evidence.
 
-Test results should be recorded as Pass, Fail, Blocked, or Not Tested based on actual execution.
+Test results should be marked as Pass, Fail, Blocked, or Not Tested based on actual execution.
 
 ## 11. Security Controls
 
